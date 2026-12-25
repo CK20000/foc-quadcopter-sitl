@@ -1,0 +1,5 @@
+# Keep every file byte for byte: the checks compare SHA-256 hashes, and some
+# files are stored with CRLF line endings on purpose.
+* -text
+*.bin binary
+*.so binary

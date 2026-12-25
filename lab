@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+# Run with Bash inside Ubuntu 24.04 WSL2. This script installs nothing.
+set -eo pipefail
+cd -- "$(dirname -- "$0")"
+if [[ ! -f /opt/ros/jazzy/setup.bash ]]; then
+    echo 'ROS 2 Jazzy and its ros-gz vendor packages are required.' >&2
+    exit 1
+fi
+source ./env.sh
+mode=${1:-help}
+if (( $# > 0 )); then shift; fi
+case "$mode" in
+    build)
+        for app in gcc g++ cmake ninja gz taskset python3; do
+            command -v "$app" >/dev/null || { echo "Missing tool: $app" >&2; exit 1; }
+        done
+        python3 -c 'import rclpy, sensor_msgs, diagnostic_msgs, nav_msgs, rosgraph_msgs, tf2_ros'
+        test -x "$FOC_ROOT/sitl/bin/betaflight_2026.6.0-alpha_SITL" || {
+            echo 'Betaflight is missing or not executable. See the Betaflight section of README.md.' >&2
+            exit 1
+        }
+        cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release --log-level=WARNING
+        cmake --build build --parallel 3
+        python3 world.py build/stand.sdf
+        gz sim --versions
+        ;;
+    check)
+        cmake --build build --parallel 3
+        exec python3 -u tests/check.py "$@"
+        ;;
+    fly)
+        exec python3 -u run.py "$@"
+        ;;
+    demo)
+        exec python3 -u run.py "$@" --rc script
+        ;;
+    replay)
+        exec python3 -u replay.py "$@"
+        ;;
+    radio)
+        python3 -c 'import run; run.radio_devices(True)'
+        ;;
+    ros)
+        exec ros2 "$@"
+        ;;
+    *)
+        printf '%s\n' 'bash lab build' 'bash lab check [--gui]' \
+           'bash lab demo [--gui] [--wind]' \
+           'bash lab fly --rc pocket [--device /dev/input/event0] [--wind] [--gui]' \
+           'bash lab fly --rc hold --gui' 'bash lab radio' \
+           'bash lab replay [path-to-flight-csv] [--speed 0.5]' \
+           'bash lab ros topic list --no-daemon'
+        ;;
+esac

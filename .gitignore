@@ -1,0 +1,7 @@
+build/
+runs/
+.runtime/
+__pycache__/
+# Betaflight is GPL-3.0 and is not distributed here
+sitl/bin/*
+!sitl/bin/README.md

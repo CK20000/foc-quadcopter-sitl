@@ -27,7 +27,7 @@ Full numbers, timing and test conditions are in the [verification report](docs/R
 ## Limits
 
 - **Original firmware.** This is the firmware before the improvements in the [FOC ESC repository](https://github.com/CK20000/FOC-ESC-firmware-digital-twin-and-DShot-input-STM32G431-) (its `baseline/` folder). The improved version needs the more accurate motor model there and has not been flown here yet.
-- **Recorded flights are short:** scripted runs of about 17 s, close to the ground, without altitude hold.
+- **Recorded flights are short:** scripted runs, close to the ground, without altitude hold. The obstacle course takes about 46 s; the check and `--wind` flights take about 17 s.
 - **Strike loads are not calibrated.** Contact is rigid and friction is assumed, so a propeller stops faster than a real one would.
 - **Current after a fault is not realistic.** The motor model ignores the firmware switching its outputs off.
 - **Airframe values are assumed**, not measured. The DShot decoder is bypassed: throttle is set directly.

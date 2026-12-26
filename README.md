@@ -1,3 +1,7 @@
+
+
+https://github.com/user-attachments/assets/14d6b1c9-f19c-4658-8716-5562af4fe47c
+
 # Quadcopter simulator with four FOC ESCs
 
 Betaflight flies a simulated quadcopter in Gazebo, and each of its four motors is driven by its own running copy of my sensorless FOC (field-oriented control) ESC firmware, against a C model of the motor and inverter. It tests the firmware with the throttle demands of real flight-controller software, plus wind, ground contact and propeller strikes.

@@ -1,18 +1,12 @@
-
-
-https://github.com/user-attachments/assets/14d6b1c9-f19c-4658-8716-5562af4fe47c
-
 # Quadcopter simulator with four FOC ESCs
 
 Betaflight flies a simulated quadcopter in Gazebo, and each of its four motors is driven by its own running copy of my sensorless FOC (field-oriented control) ESC firmware, against a C model of the motor and inverter. It tests the firmware with the throttle demands of real flight-controller software, plus wind, ground contact and propeller strikes.
 
-![Simulated quadcopter above the launch pad in Gazebo](docs/images/flight.png)
+https://github.com/user-attachments/assets/14d6b1c9-f19c-4658-8716-5562af4fe47c
+
+Simulated flight around the course, with telemetry from that flight.
 
 **Status (December 2026): simulation only.** The ESC board has not been built, no hardware is driven, and nothing here has been compared with a real flight.
-
-[![Simulated flight around the course, with a play symbol](docs/images/course_telemetry.jpg)](https://ck20000.github.io/foc-sitl-3d.html)
-
-Simulated flight around the course, with telemetry from that flight. Select the picture to watch the video on the project page.
 
 - Betaflight 2026.6.0-alpha SITL (software in the loop), Gazebo Harmonic with the DART physics engine, ROS 2 Jazzy
 - Four independent firmware copies, each at 48 kHz; physics step 125 µs (8 kHz)

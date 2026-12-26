@@ -6,6 +6,10 @@ Betaflight flies a simulated quadcopter in Gazebo, and each of its four motors i
 
 **Status (December 2026): simulation only.** The ESC board has not been built, no hardware is driven, and nothing here has been compared with a real flight.
 
+[![Simulated flight around the course, with a play symbol](docs/images/course_telemetry.jpg)](https://ck20000.github.io/foc-sitl-3d.html)
+
+Simulated flight around the course, with telemetry from that flight. Select the picture to watch the video on the project page.
+
 - Betaflight 2026.6.0-alpha SITL (software in the loop), Gazebo Harmonic with the DART physics engine, ROS 2 Jazzy
 - Four independent firmware copies, each at 48 kHz; physics step 125 µs (8 kHz)
 - Contact on a propeller becomes a load torque on that motor's shaft

@@ -15,6 +15,8 @@ import time
 from tests.bench import ROOT, betaflight
 from approval import BUILD, require_check
 
+COURSE_SECONDS = 46.45
+
 
 def cpu_sets():
     groups = {}
@@ -99,7 +101,14 @@ def run(args):
     shutil.copyfile(BUILD/('gusts.sdf' if args.wind else 'calm.sdf'), scene)
     env = dict(os.environ, FOC_WORLD=str(scene), FOC_RUN='flight', FOC_RC_CPU=str(rc),
                RC_SOURCE=source, RC_DEVICE=args.device, GZ_PARTITION='foc3d_solver')
-    seconds = args.seconds or (17.25 if source == 'script' else None)
+    # The checks pass --seconds and keep the short reference script.
+    seconds = args.seconds
+    if source == 'script' and not seconds:
+        # FOC_SCRIPT=long bash lab demo flies the hover instead of the course.
+        # The timed course cannot correct for gusts, so --wind keeps the short script.
+        script = 'short' if args.wind else env.get('FOC_SCRIPT', 'course')
+        env['FOC_SCRIPT'] = script
+        seconds = {'short': 17.25, 'long': 42.25}.get(script, COURSE_SECONDS)
     cmd = ['gz', 'sim', '-s', '-r', '-v', '2']
     if seconds:
         cmd += ['--iterations', str(round(seconds*1000))]
